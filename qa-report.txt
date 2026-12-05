@@ -1,0 +1,145 @@
+
+> thunai-landing@0.1.0 qa
+> node scripts/qa.mjs http://localhost:3300
+
+
+▸ Page health
+(node:63264) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/mac/Movies/Sancilo/Thunai/landing%20page/lib/demo-call.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/mac/Movies/Sancilo/Thunai/landing page/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ home page responds 200 — 200
+  ✓ exactly one h1 — 1
+  ✓ heading levels never skip — 0 skips
+  ✓ no duplicate ids — 0
+  ✓ every image has alt text — 0 missing
+  ✓ every button has an accessible name
+  ✓ every in-page link has a target
+  ✓ FAQ structured data matches the page — 9 questions
+  ✓ document language is en-IN — en-IN
+  ✓ no console or script errors on load
+  ✓ favicon, app icon, Apple icon and manifest icons are all served — 3 icon links + manifest
+
+▸ Navigation & calls to action
+  ✓ nav "#demo" scrolls to its section — section top at 88px
+  ✓ nav "#how" scrolls to its section — section top at 88px
+  ✓ nav "#features" scrolls to its section — section top at 88px
+  ✓ nav "#dashboard" scrolls to its section — section top at 88px
+  ✓ nav "#faq" scrolls to its section — section top at 88px
+  ✓ hero “Join Early Access” reaches the form — 88px
+  ✓ CTA click recorded with location — {"cta":"join","location":"hero"}
+  ✓ mobile menu opens on tap and closes with Escape
+  ✓ choosing a mobile menu link closes the menu
+
+▸ Hero language preview
+  ✓ choosing ಕನ್ನಡ marks it selected
+  ✓ the hero phone switches to Kannada — kn
+  ✓ language choice recorded (language + context only)
+
+▸ Voice conversation demo
+  ✓ seven languages, Tamil selected first — ta, te, kn, ml, hi, bn, en
+  ✓ nothing plays until Play is pressed (no autoplay)
+  ✓ every language: Thunai greets, asks about the tablet, Amma answers, Thunai acknowledges — in its own script — 7 languages × 4 turns
+  ✓ the Tamil call opens with the approved greeting
+  ✓ a Play button appears only where a working audio file made from this exact text exists — with audio: ta, te, kn, ml, hi, bn, en
+  ✓ languages without audio say “Audio unavailable”, and the call stays readable — none
+  ✓ switching through all seven languages never starts audio by itself
+  ✓ generated audio matches today's transcript (nothing stale or missing) — 7 of 7 languages recorded
+  ✓ language picker works with arrow keys / End, focus follows — en → en
+  ✓ Play starts the ta call: audio, progress bar and time move — t=0.91 · 0:00 / 0:18
+  ✓ transcript and phone subtitles follow the audio, turn by turn — 0 mismatches in 19 samples
+  ✓ “speaking” shows exactly while a line is being heard — 0 mismatches
+  ✓ Amma's reply is heard too, in every recorded language — charvi, older: lower, slower, darker
+  ✓ Pause holds the call silently at the same point — t=6.11 → 6.11
+  ✓ Resume carries on from there — 6.11 → 6.84
+  ✓ Replay restarts from the beginning — t=0.48
+  ✓ changing language mid-call stops the audio and waits for Play — ta → te
+  ✓ at the end: “Play again”, “Call ended” and the family update — Play again · Call ended · 0:18
+  ✓ demo play + completion recorded (language only) — Demo Play:ta, Demo Play:ta, Demo Complete:ta
+  ✓ demo language choice recorded (language + context only) — 12 events
+  ✓ no errors while using the demo
+
+▸ Early-access form
+  ✓ empty submit flags the 5 required fields — Please check 5 fields below. [fullName,mobile,parentCity,privacyAck,contactConsent]
+  ✓ errors are announced, focused and linked to fields
+  ✓ errors re-check live while fixing — Please check 4 fields below.
+  ✓ early access: all three consent boxes start unticked — [false,false,false]
+  • storage is connected — skipping the real submission so no test row is written (set QA_ALLOW_WRITE=1 to include it)
+
+▸ Legal & error pages
+  ✓ /privacy-policy → 200 “Privacy Policy” — 200 “Privacy Policy”
+  ✓ /terms-and-conditions → 200 “Terms & Conditions” — 200 “Terms & Conditions”
+  ✓ /cookie-policy → 200 “Cookie Policy” — 200 “Cookie Policy”
+  ✓ /parent-consent → 200 “Thunai calls a parent only with their own consent” — 200 “Thunai calls a parent only with their own consent”
+  ✓ /data-deletion → 200 “Data requests and deletion” — 200 “Data requests and deletion”
+  ✓ /contact → 200 “Contact us” — 200 “Contact us”
+  ✓ /this-page-does-not-exist → 404 “This page has wandered off.” — 404 “This page has wandered off.”
+
+▸ Cookie consent
+  ✓ banner shown on first visit, before any choice
+  ✓ offers Accept all, Reject non-essential and Customize — Reject non-essential · Customize · Accept all
+  ✓ Reject is exactly as prominent as Accept (no dark pattern)
+  ✓ no analytics loaded before consent
+  ✓ Reject stores analytics=off and closes the banner
+  ✓ footer “Cookie Settings” reopens preferences (modal, focus moved inside)
+  ✓ analytics switch reflects saved choice; unused categories shown as not used
+  ✓ Escape closes the cookie dialog
+  ✓ Accept all from settings stores analytics=on (advertising stays off)
+  ✓ no errors in the consent flow
+  ✓ 360px: banner fits, ≥40px buttons, Accept and Reject the same size — buttons 283px wide
+  ✓ 430px: banner fits, ≥40px buttons, Accept and Reject the same size — buttons 173px wide
+
+▸ Legal pages & privacy forms
+  ✓ /privacy permanently redirects to /privacy-policy — 308 → /privacy-policy
+  ✓ /terms permanently redirects to /terms-and-conditions — 308 → /terms-and-conditions
+  ✓ legal tabs link all 6 pages, current page marked
+  ✓ contents list jumps to real sections — 16 entries
+  ✓ missing company details show as marked placeholders, with a review banner — 31 placeholders
+  ✓ document version shown
+  ✓ home footer links every legal page + Cookie Settings
+  ✓ a family member alone cannot submit parent consent
+  ✓ guardians are routed to verification, not the form
+  ✓ parent: all four consent boxes start unticked
+  ✓ parent: required answers + both required consents are enforced — pc-name,pc-mobile,automatedCalls,voiceProcessing
+  ✓ medicine status can’t be shared without the medicine consent
+  ✓ data request: type, name, contact and identity flagged together on first submit — type,dr-name,dr-mobile,confirmIdentity
+  ✓ admin API is invisible without credentials — 404
+  ✓ phones keep the demo’s server HTML until it hydrates (no blank section) — {"demo":1,"top":1335,"vh":844}
+  ✓ 1440px: all four steps stay visible after scrolling up and down — 1,1,1,1
+  ✓ header, footer and hero say “Thunai” only (no Tamil name) — ["Thunai","Thunai"]
+  ✓ 390px: all four steps stay visible after scrolling up and down — 1,1,1,1
+  ✓ 1440px: four family illustrations, hidden from screen readers — bench, walk, tea, hands
+  ✓ 1440px: each illustration draws in fully when scrolled to — all drawn
+  ✓ 390px: four family illustrations, hidden from screen readers — bench, walk, tea, hands
+  ✓ 390px: each illustration draws in fully when scrolled to — all drawn
+
+▸ Family dashboard preview
+  ✓ 1440px: Overview, Calls, Medicines and Family each open their own sample view — 4 views
+  ✓ 1440px: the “Demo · sample data” label shows in full — {"mode":"corner","ok":true,"text":134,"chord":198}
+  ✓ dashboard tabs work with arrow keys, Home and End (focus follows) — dash-tab-medicines → dash-tab-overview
+  ✓ 1440px: no errors while switching dashboard views
+  ✓ 390px: Overview, Calls, Medicines and Family each open their own sample view — 4 views
+  ✓ 390px: the “Demo · sample data” label shows in full — {"mode":"strip","ok":true,"text":131}
+  ✓ 390px: no errors while switching dashboard views
+
+▸ Responsive layouts
+  ✓ 360px: no overflow, nothing cut off, nav fits — clean
+  ✓ 360px: touch targets ≥ 40px — 0 too small
+  ✓ 390px: no overflow, nothing cut off, nav fits — clean
+  ✓ 390px: touch targets ≥ 40px — 0 too small
+  ✓ 430px: no overflow, nothing cut off, nav fits — clean
+  ✓ 430px: touch targets ≥ 40px — 0 too small
+  ✓ 768px: no overflow, nothing cut off, nav fits — clean
+  ✓ 1024px: no overflow, nothing cut off, nav fits — clean
+  ✓ 1280px: no overflow, nothing cut off, nav fits — clean
+  ✓ 1440px: no overflow, nothing cut off, nav fits — clean
+  ✓ demo audio plays and pauses by tap on a phone
+
+▸ Reduced motion
+  ✓ floating, waveform and medallion animations stop — none/none/none
+  ✓ hero content is fully visible without animating in
+  ✓ language preview stops auto-rotating — ta → ta
+  ✓ family illustrations are fully drawn without the stroke animation
+  ✓ the demo still works with reduced motion (language switch, whole call shown) — নমস্কার মা! কেমন আছেন? আ
+
+112/112 checks passed.

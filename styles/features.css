@@ -1,0 +1,63 @@
+/* ==========================================================================
+   FEATURES — interactive cards
+   ========================================================================== */
+.features { background: linear-gradient(180deg, var(--ivory) 0%, var(--beige-2) 40%, var(--ivory) 100%); }
+.fgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fx { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%; perspective: 900px; }
+.fx__in {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; height: 100%;
+  padding: 1.6rem 1.45rem 1.35rem;
+  border-radius: var(--r-md);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  will-change: transform;
+}
+.fx:hover .fx__in { box-shadow: var(--glass-lift), inset 0 0 0 1px rgba(201,159,114,.35); }
+/* soft colour wash behind the grid so the glass cards have something to frost */
+.fgrid { position: relative; isolation: isolate; }
+.fgrid::before {
+  content: ""; position: absolute; z-index: -1; inset: -6% 0; pointer-events: none;
+  background:
+    radial-gradient(24% 40% at 20% 32%, rgba(130,153,135,.24), transparent 72%),
+    radial-gradient(24% 40% at 50% 68%, rgba(201,159,114,.22), transparent 72%),
+    radial-gradient(24% 40% at 80% 32%, rgba(130,153,135,.2), transparent 72%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx__in { -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
+}
+.fx__glare {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255,250,240,.95), rgba(233,223,208,.4) 35%, transparent 60%);
+  transition: opacity .5s var(--ease);
+}
+.fx:hover .fx__glare { opacity: 1; }
+.fx__ico {
+  width: 48px; height: 48px; border-radius: 15px;
+  display: grid; place-items: center;
+  color: var(--forest);
+  background: linear-gradient(180deg, #FFFFFF, var(--beige-2));
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 6px 14px -8px rgba(41,59,53,.35);
+  transition: transform .6s var(--ease);
+}
+.fx:hover .fx__ico { transform: translateY(-2px) rotate(-4deg); }
+.fx__ico svg { width: 22px; height: 22px; stroke-width: 1.6; }
+.fx--gold .fx__ico { color: var(--gold-ink); background: linear-gradient(180deg, #FFF9F0, #F1E2CD); }
+.fx--sage .fx__ico { color: var(--sage-ink); background: linear-gradient(180deg, #F8FAF7, var(--sage-wash)); }
+.fx h3 { margin-top: 1.35rem; font-size: 1.16rem; }
+.fx p { margin-top: .55rem; font-size: .93rem; line-height: 1.55; color: var(--ink-2); }
+.fx .fx__ex {
+  margin-top: auto; padding-top: 1.1rem;
+  font-size: .84rem; line-height: 1.45; color: var(--forest);
+  border-top: 1px dashed rgba(41,59,53,.14);
+  transform: translateY(0); transition: color .4s var(--ease);
+}
+.fx .fx__ex em { font-family: var(--f-display); color: var(--gold-ink); }
+.fx__langs { display: flex; flex-wrap: wrap; gap: .1rem .55rem; font-size: .92rem; }
+.fx__langs span:lang(en) { font-family: var(--f-text); font-size: .84rem; }
+
+@media (max-width: 1080px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .fgrid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .fx__in { transform: none !important; } }

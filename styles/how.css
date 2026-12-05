@@ -1,0 +1,131 @@
+/* ==========================================================================
+   HOW IT WORKS — sticky phone storytelling
+   ========================================================================== */
+.how__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); }
+.how__visual { position: relative; }
+.how__sticky { position: sticky; top: calc(50vh - 290px); display: grid; place-items: center; padding: 1rem 0 3rem; }
+.p3d--how { --pw: clamp(250px, 8vw + 170px, 290px); }
+.how__screen { position: absolute; inset: 0; }
+
+.how__steps { position: relative; padding-left: 4.25rem; }
+.how__rail { position: absolute; left: 1.55rem; top: 1.6rem; bottom: 1.6rem; width: 3px; border-radius: 2px; background: var(--line); }
+.how__rail i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(180deg, var(--sage), var(--gold)); transform-origin: top; }
+
+.hstep { position: relative; min-height: 62vh; padding: 1.6rem 0 2rem; display: flex; flex-direction: column; justify-content: center; }
+.hstep:first-child { min-height: 46vh; justify-content: flex-start; }
+.hstep:last-child { min-height: 50vh; }
+.hstep__node {
+  position: absolute; left: -4.25rem; top: calc(50% - 1.6rem);
+  width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ink-3);
+  background: var(--ivory-hi);
+  box-shadow: inset 0 0 0 1px var(--line), 0 6px 16px -10px rgba(41,59,53,.35);
+  transition: color .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease);
+}
+.hstep:first-child .hstep__node { top: 1.2rem; }
+.hstep__node svg { width: 20px; height: 20px; stroke-width: 1.6; }
+.hstep[data-active="true"] .hstep__node {
+  color: var(--ivory);
+  background: linear-gradient(180deg, #3A5147, var(--forest));
+  box-shadow: 0 0 0 6px rgba(201,159,114,.18), 0 10px 22px -10px rgba(41,59,53,.6);
+  transform: scale(1.06);
+}
+.hstep__n {
+  font: 300 3rem/1 var(--f-display);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -.03em;
+  color: var(--gold);
+  opacity: .55; transition: opacity .5s var(--ease);
+}
+.hstep[data-active="true"] .hstep__n { opacity: 1; }
+.hstep h3 { margin-top: .6rem; font-size: clamp(1.4rem, 1.15rem + .8vw, 1.85rem); }
+.hstep p { margin-top: .7rem; max-width: 44ch; color: var(--ink-2); }
+.hstep__mini { display: none; }
+
+/* step screens (used in the phone and the mobile cards) */
+.ss { display: flex; flex-direction: column; height: 100%; padding-bottom: 7cqw; }
+.ss__head { margin: 12cqw 7cqw 0; display: grid; gap: 1.6cqw; }
+.ss__step { font: 600 2.9cqw/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+.ss__title { font: 450 7cqw/1.15 var(--f-display); color: var(--forest); letter-spacing: -.01em; }
+.ss__fields { display: grid; gap: 2.4cqw; margin: 6cqw 7cqw 0; }
+.ss__field { display: grid; gap: .8cqw; padding: 3cqw 3.6cqw; border-radius: 3.6cqw; background: #FFF; box-shadow: inset 0 0 0 .3cqw rgba(41,59,53,.1); }
+.ss__field span { font-size: 3cqw; color: var(--ink-3); }
+.ss__field strong { font-size: 4.2cqw; font-weight: 500; }
+.ss__hint { margin: 4cqw 7cqw 0; font: italic 400 3.4cqw/1.4 var(--f-display); color: var(--ink-3); }
+.ss__cta {
+  margin: auto 7cqw 0; height: 12cqw; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; gap: 1cqw;
+  font: 600 4cqw/1 var(--f-text); color: var(--ivory);
+  background: linear-gradient(180deg, #3A5147, var(--forest));
+}
+.ss__cta svg { width: 4.4cqw; height: 4.4cqw; }
+.ss__langs { display: grid; gap: 1.8cqw; margin: 5cqw 7cqw 0; }
+.ss__langs li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2.4cqw;
+  padding: 2.4cqw 3.4cqw; border-radius: 3.4cqw;
+  background: #FFF; box-shadow: inset 0 0 0 .3cqw rgba(41,59,53,.1);
+  font-size: 4.2cqw;
+}
+.ss__langs em { font-style: normal; font-size: 3cqw; color: var(--ink-3); }
+.ss__langs i { width: 5cqw; height: 5cqw; border-radius: 50%; box-shadow: inset 0 0 0 .4cqw rgba(41,59,53,.2); display: grid; place-items: center; }
+.ss__langs li.is-on { box-shadow: inset 0 0 0 .5cqw var(--gold); background: #FFFBF4; }
+.ss__langs li.is-on i { background: var(--forest); box-shadow: none; color: #FFF; }
+.ss__langs i svg { width: 3.4cqw; height: 3.4cqw; stroke-width: 3; }
+.ss__bubble { margin: auto 7cqw 0; padding: 3.4cqw 4cqw; border-radius: 4cqw 4cqw 4cqw 1cqw; font-size: 3.8cqw; line-height: 1.5; background: var(--sage-wash); color: var(--forest); }
+.ss__k { margin: 5cqw 7cqw 0; font: 600 3cqw/1.2 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--sage-ink); }
+.ss__k em { display: block; margin-top: .6cqw; font: italic 400 3cqw/1.2 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.ss__chips { display: flex; gap: 2cqw; margin: 2.4cqw 7cqw 0; }
+.ss__chips span { padding: 2cqw 3.4cqw; border-radius: 999px; font: 600 3.4cqw/1 var(--f-text); background: #FFF; box-shadow: inset 0 0 0 .3cqw rgba(41,59,53,.12); }
+.ss__chips .is-add { color: var(--gold-ink); background: none; box-shadow: inset 0 0 0 .3cqw rgba(201,159,114,.5); }
+.ss__rows, .ss__toggles { display: grid; gap: 1.8cqw; margin: 2.4cqw 7cqw 0; }
+.ss__rows div, .ss__toggles div { display: flex; justify-content: space-between; align-items: center; padding: 2.6cqw 3.4cqw; border-radius: 3.4cqw; background: #FFF; box-shadow: inset 0 0 0 .3cqw rgba(41,59,53,.1); font-size: 3.6cqw; }
+.ss__rows strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tog { position: relative; width: 8.6cqw; height: 5cqw; border-radius: 999px; background: rgba(41,59,53,.18); }
+.tog::after { content: ""; position: absolute; top: .6cqw; left: .6cqw; width: 3.8cqw; height: 3.8cqw; border-radius: 50%; background: #FFF; box-shadow: 0 .3cqw .8cqw rgba(0,0,0,.2); }
+.tog.is-on { background: var(--sage); }
+.tog.is-on::after { left: auto; right: .6cqw; }
+.ss__feed { display: grid; gap: 2.6cqw; margin: 5cqw 7cqw 0; }
+.ss__card { display: grid; gap: 1cqw; padding: 3.6cqw; border-radius: 4cqw; background: #FFF; box-shadow: inset 0 0 0 .3cqw rgba(41,59,53,.08), 0 2cqw 4cqw -3cqw rgba(41,59,53,.3); }
+.ss__t { font: 600 2.8cqw/1 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--sage-ink); }
+.ss__card strong { font-size: 4cqw; font-weight: 600; line-height: 1.35; }
+.ss__card p { font-size: 3.4cqw; line-height: 1.4; color: var(--ink-2); }
+.ss__tags { display: flex; gap: 1.6cqw; margin-top: .8cqw; }
+.ss__tags span { padding: 1.2cqw 2.4cqw; border-radius: 999px; font: 600 2.9cqw/1 var(--f-text); color: var(--sage-ink); background: var(--sage-wash); }
+.ss__card--req { background: #FFFBF4; box-shadow: inset 0 0 0 .4cqw rgba(201,159,114,.45); }
+.ss__card--req .ss__t { color: var(--gold-ink); }
+.ss__card--req strong { font-family: var(--f-display); font-weight: 450; font-style: italic; }
+.ss__card--soft { background: rgba(255,255,255,.6); }
+
+@media (max-width: 959px) {
+  .how__grid { grid-template-columns: 1fr; }
+  .how__visual { display: none; }
+  .how__steps { padding-left: 3.4rem; }
+  .how__rail { left: 1.2rem; }
+  .hstep, .hstep:first-child, .hstep:last-child { min-height: 0; padding: 1rem 0 2.5rem; justify-content: flex-start; }
+  .hstep__node, .hstep:first-child .hstep__node { left: -3.4rem; top: 1rem; width: 2.5rem; height: 2.5rem; }
+  .hstep__node svg { width: 17px; height: 17px; }
+  .hstep__mini {
+    display: block; width: min(100%, 300px); aspect-ratio: 300 / 430; margin-top: 1.25rem;
+    border-radius: 22px; overflow: hidden;
+    container-type: inline-size;
+    background: linear-gradient(180deg, #FBF8F2, #F2EADD);
+    box-shadow: inset 0 0 0 1px var(--line-2), 0 18px 36px -24px rgba(41,59,53,.45);
+  }
+  .hstep__mini .sbar { display: none; }
+  .hstep__mini .ss__head { margin-top: 7cqw; }
+}
+
+/* Progress rail follows scroll natively. Browsers without scroll timelines
+   simply show the rail fully drawn. */
+.how__rail i { transform: scaleY(1); }
+@supports (animation-timeline: view()) {
+  .how__steps { view-timeline: --how-steps block; }
+  .how__rail i {
+    transform: scaleY(0);
+    animation: howRail linear both;
+    animation-timeline: --how-steps;
+    animation-range: cover 10% cover 83%;
+  }
+}
+@keyframes howRail { to { transform: scaleY(1); } }

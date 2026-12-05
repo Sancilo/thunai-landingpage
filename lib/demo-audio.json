@@ -1,0 +1,220 @@
+{
+  "model": "Oomni/mithi-v1-flash",
+  "revision": "94bc455ae91679460cad7a5d3d30b7baf9c1cf13",
+  "voice": "charvi",
+  "parentVoice": "charvi, older: lower, slower, darker",
+  "generatedAt": "2026-12-05T16:00:19.369Z",
+  "tracks": {
+    "ta": {
+      "file": "/audio/demo/ta-3c5ec444.mp3",
+      "duration": 18.175,
+      "bytes": 146112,
+      "hash": "644ca496",
+      "turns": [
+        [
+          0.35,
+          5.05
+        ],
+        [
+          5.65,
+          8.675
+        ],
+        [
+          9.425,
+          11.45
+        ],
+        [
+          12,
+          17.725
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "te": {
+      "file": "/audio/demo/te-261dce40.mp3",
+      "duration": 18.25,
+      "bytes": 146688,
+      "hash": "74790962",
+      "turns": [
+        [
+          0.35,
+          5.3
+        ],
+        [
+          5.9,
+          9.125
+        ],
+        [
+          9.875,
+          11.775
+        ],
+        [
+          12.325,
+          17.8
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "kn": {
+      "file": "/audio/demo/kn-30a08e2a.mp3",
+      "duration": 18.05,
+      "bytes": 145152,
+      "hash": "0615766c",
+      "turns": [
+        [
+          0.35,
+          5.3
+        ],
+        [
+          5.9,
+          8.775
+        ],
+        [
+          9.525,
+          11.95
+        ],
+        [
+          12.5,
+          17.6
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "ml": {
+      "file": "/audio/demo/ml-9b33e2c9.mp3",
+      "duration": 17.675,
+      "bytes": 142080,
+      "hash": "45125707",
+      "turns": [
+        [
+          0.35,
+          5
+        ],
+        [
+          5.6,
+          8.4
+        ],
+        [
+          9.15,
+          11.15
+        ],
+        [
+          11.7,
+          17.225
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "hi": {
+      "file": "/audio/demo/hi-3990514a.mp3",
+      "duration": 16.325,
+      "bytes": 131328,
+      "hash": "2f3cfe8c",
+      "turns": [
+        [
+          0.35,
+          4.225
+        ],
+        [
+          4.825,
+          8.275
+        ],
+        [
+          9.025,
+          10.825
+        ],
+        [
+          11.375,
+          15.875
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "bn": {
+      "file": "/audio/demo/bn-c029ec5c.mp3",
+      "duration": 16.6,
+      "bytes": 133440,
+      "hash": "9125ebee",
+      "turns": [
+        [
+          0.35,
+          4.1
+        ],
+        [
+          4.7,
+          8.05
+        ],
+        [
+          8.8,
+          10.825
+        ],
+        [
+          11.375,
+          16.15
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "en": {
+      "file": "/audio/demo/en-f6d9aab8.mp3",
+      "duration": 15.625,
+      "bytes": 125760,
+      "hash": "d91b135a",
+      "turns": [
+        [
+          0.35,
+          3.75
+        ],
+        [
+          4.35,
+          7.25
+        ],
+        [
+          8,
+          10.05
+        ],
+        [
+          10.6,
+          15.175
+        ]
+      ],
+      "voiced": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "voicesVersion": 2
+}

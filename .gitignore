@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+.env*.local
+
+# demo audio listening review (local only — npm run voices)
+voice-review/

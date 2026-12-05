@@ -1,0 +1,61 @@
+/* ==========================================================================
+   FAMILY LINE ART — hand-drawn scenes in the quiet space between sections
+   (components/ui/FamilyArt.tsx). One muted terracotta stroke, thin and round,
+   fading out at both ends. It sits inside the existing gap (negative margins),
+   so the page keeps its breathing room: the space is filled, not removed.
+   ========================================================================== */
+.bridge {
+  --art-ink: color-mix(in srgb, var(--gold) 75%, var(--gold-ink));
+  position: relative; z-index: 1;
+  display: flex; justify-content: center;
+  margin-block: calc(var(--sect) * -.45);
+  overflow: clip;
+  pointer-events: none;
+}
+/* the last one sits just above the footer's rule */
+.bridge--hands { margin-block: calc(var(--sect) * -.6) 2.5rem; }
+
+.bridge__art {
+  flex: none; display: block;
+  width: 1100px; max-width: none; height: auto;
+  fill: none; stroke: var(--art-ink); stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: .78;
+  -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 98%);
+          mask-image: linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 98%);
+}
+.bridge__dot { fill: var(--art-ink); stroke: none; }
+/* the two arms reach in from far away: fade them sooner so neither line simply stops */
+.bridge--hands .bridge__art {
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 40%, #000 62%, transparent 82%);
+          mask-image: linear-gradient(90deg, transparent 20%, #000 40%, #000 62%, transparent 82%);
+}
+
+/* same on-screen line weight at every size */
+@media (max-width: 1179px) { .bridge__art { width: 940px; stroke-width: 1.75; } }
+@media (max-width: 899px) {
+  /* phones: the scene stays centred and readable; the long horizon fades at the screen edges */
+  .bridge {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .bridge__art { width: 800px; stroke-width: 2.1; }
+}
+
+/* the lines draw themselves in once: horizon, then the setting, the people, the last touches */
+@media (scripting: enabled) {
+  .bridge path:not(.bridge__dot) {
+    stroke-dasharray: 1 2; stroke-dashoffset: 1.5;
+    transition: stroke-dashoffset 2.2s var(--ease-io);
+  }
+  .bridge__land path { transition-delay: .25s; }
+  .bridge__fig path  { transition-duration: 2.6s; transition-delay: .45s; }
+  .bridge__late path { transition-duration: 1.8s; transition-delay: 1.5s; }
+  .bridge.is-in path:not(.bridge__dot) { stroke-dashoffset: 0; }
+  .bridge__dot { opacity: 0; transition: opacity .8s var(--ease) 2.4s; }
+  .bridge.is-in .bridge__dot { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge path:not(.bridge__dot) { stroke-dashoffset: 0; }
+  .bridge__dot { opacity: 1; }
+}
